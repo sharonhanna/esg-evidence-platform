@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: esg-evidence-platform
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: ESG_ENABLE_WEB_TOOLS
+        value: "false"
+      - key: ESG_DATA_DIR
+        value: /tmp/esg_data

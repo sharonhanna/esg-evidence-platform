@@ -1,0 +1,24 @@
+services:
+  dashboard:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - esg_data:/app/data
+    environment:
+      - ESG_DATA_DIR=/app/data
+      - ESG_ENABLE_WEB_TOOLS=false
+
+  api:
+    build: .
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - esg_data:/app/data
+    environment:
+      - ESG_DATA_DIR=/app/data
+      - ESG_ENABLE_WEB_TOOLS=false
+
+volumes:
+  esg_data:
